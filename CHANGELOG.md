@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.4...v0.2.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** pin the Vale style packages ([#52](https://github.com/alrayyes/scaffold-deb-package/issues/52)) ([4f1fd4a](https://github.com/alrayyes/scaffold-deb-package/commit/4f1fd4a45e4d784d29465fe33d1f63c4bdbaf0ba))
+
 ## [0.2.4](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.3...v0.2.4) (2026-10-28)
 
 
