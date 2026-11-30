@@ -19,6 +19,8 @@ on:
       - scripts/lint-prose.sh
       - scripts/check-vale-pins.sh
       - scripts/test-check-vale-pins.sh
+      - scripts/sync-vale-styles.sh
+      - scripts/test-sync-vale-styles.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -29,6 +31,8 @@ on:
       - scripts/lint-prose.sh
       - scripts/check-vale-pins.sh
       - scripts/test-check-vale-pins.sh
+      - scripts/sync-vale-styles.sh
+      - scripts/test-sync-vale-styles.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -63,6 +67,9 @@ jobs:
 
       - name: Check the Vale packages are pinned
         run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
+
+      - name: Check the Vale styles follow the pins
+        run: ./scripts/test-sync-vale-styles.sh && shellcheck scripts/sync-vale-styles.sh scripts/test-sync-vale-styles.sh
 
       - name: Vale
         # The same script the pre-push hook runs, so the two cannot check
