@@ -12,6 +12,8 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.."
 
+./scripts/check-vale-pins.sh || exit 1
+
 # Pinned, and the same version the workflow's cache key implies. Vale ships a
 # single static binary and no JDK, unlike ltex-ls-plus below — this scaffold
 # has no Go toolchain to `go install` it with, so this is a plain download

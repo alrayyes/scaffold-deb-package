@@ -93,3 +93,6 @@ pre-push:
     # jobs here without racing each other.
     - name: build-deb
       run: ./scripts/build-deb.sh && ./scripts/verify-deb.sh
+
+    - name: vale-pins-test
+      run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
