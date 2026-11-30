@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.5...v0.2.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **prose:** refetch Vale styles when a pin changes ([#55](https://github.com/alrayyes/scaffold-deb-package/issues/55)) ([ede043b](https://github.com/alrayyes/scaffold-deb-package/commit/ede043b0f7e0fcf52d8c6eccdebaaff65e8e194d))
+
 ## [0.2.5](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.4...v0.2.5) (2026-11-30)
 
 
