@@ -14,14 +14,16 @@ This file is for whoever changes this template. The
   `debian:bookworm-slim` container `scripts/build-deb.sh` runs, and the
   separate, non-slim `debian:bookworm` container `scripts/verify-deb.sh`
   installs into afterwards.
-- **[gitleaks](https://github.com/gitleaks/gitleaks)** for the secret-scan
-  hooks. CI runs it from its own pinned container image.
-- Nothing else to install by hand. Vale and `ltex-cli-plus`, the two prose
-  linters, fetch and cache their own pinned binaries on first use — there's
-  no Go toolchain in this repo to `go install` them with. The pre-push hook
-  runs `ltex-cli-plus` only on the Markdown in your push, and on all of it
-  when `.ltex.json` or `scripts/lint-mechanics.sh` changed. CI, and
-  `bun run lint:mechanics` by hand, check every document.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
+- Nothing else to install by hand. Vale, one of the two prose linters, fetches
+  and caches its own pinned binary on first use — there's no Go toolchain in
+  this repo to `go install` it with. The other, `ltex-cli-plus`, runs from its
+  pinned image with docker. The pre-push hook runs it only on the Markdown in
+  your push, and on all of it when `.ltex.json`, `scripts/lint-mechanics.sh` or
+  the image pin in `.github/ltex/Dockerfile` changed. CI, and `bun run
+lint:mechanics` by hand, check every document.
 
 One command installs the linters and the git hooks:
 
