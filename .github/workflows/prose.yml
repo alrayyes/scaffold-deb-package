@@ -17,6 +17,7 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
+      - scripts/lint-mechanics.sh
       - scripts/check-vale-pins.sh
       - scripts/test-check-vale-pins.sh
       - scripts/sync-vale-styles.sh
@@ -29,6 +30,7 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
+      - scripts/lint-mechanics.sh
       - scripts/check-vale-pins.sh
       - scripts/test-check-vale-pins.sh
       - scripts/sync-vale-styles.sh

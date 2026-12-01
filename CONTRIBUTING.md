@@ -47,6 +47,10 @@ bun run build:deb          # dpkg-buildpackage + lintian, in the pinned containe
 bun run verify:deb         # dpkg -i the built .deb and prove it works, in a non-slim container
 ```
 
+`prose.yml` runs only for the paths it lists, so both lists have to name every
+script its jobs run. `scripts/test-prose-paths.sh` fails when the two lists
+differ or miss one.
+
 ## How it fits together
 
 `debian/` is the actual packaging template — `control`, `rules`, `changelog`,
