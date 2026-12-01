@@ -7,12 +7,8 @@ to this repo.
 
 ## What this is
 
-The GitHub-native sibling of `alrayyes/scaffold-deb-package` on
-git.higherlearning.eu (Forgejo): same brief, built independently, translated
-to GitHub-native tooling — `.github/workflows/` instead of
-`.forgejo/workflows/`, release-please instead of semantic-release,
-Dependabot instead of Renovate. The two aren't meant to be byte-identical,
-just equivalent in what they cover.
+A GitHub-native Debian package template: `.github/workflows/`, release-please
+and Dependabot.
 
 ## Commands
 
