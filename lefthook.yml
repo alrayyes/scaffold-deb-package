@@ -94,6 +94,9 @@ pre-push:
     - name: build-deb
       run: ./scripts/build-deb.sh && ./scripts/verify-deb.sh
 
+    - name: prose-paths-test
+      run: scripts/test-prose-paths.sh && shellcheck scripts/test-prose-paths.sh
+
     - name: vale-pins-test
       run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 

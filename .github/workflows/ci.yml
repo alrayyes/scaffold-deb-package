@@ -58,6 +58,8 @@ jobs:
         run: bun run lint:md
       - name: check the mechanics hook
         run: scripts/test-lint-mechanics.sh
+      - name: check the prose workflow's paths
+        run: scripts/test-prose-paths.sh && shellcheck scripts/test-prose-paths.sh
 
   # A hook is something you can skip, and the version number depends on
   # these messages being right, so the whole branch is checked here too.
