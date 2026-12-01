@@ -17,11 +17,9 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
+      - scripts/vale.sh
+      - .github/vale/**
       - scripts/lint-mechanics.sh
-      - scripts/check-vale-pins.sh
-      - scripts/test-check-vale-pins.sh
-      - scripts/sync-vale-styles.sh
-      - scripts/test-sync-vale-styles.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -34,11 +32,9 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
+      - scripts/vale.sh
+      - .github/vale/**
       - scripts/lint-mechanics.sh
-      - scripts/check-vale-pins.sh
-      - scripts/test-check-vale-pins.sh
-      - scripts/sync-vale-styles.sh
-      - scripts/test-sync-vale-styles.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -78,17 +74,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Check the Vale packages are pinned
-        run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
-
-      - name: Check the Vale styles follow the pins
-        run: ./scripts/test-sync-vale-styles.sh && shellcheck scripts/sync-vale-styles.sh scripts/test-sync-vale-styles.sh
-
       - name: Vale
         # The same script the pre-push hook runs, so the two cannot check
-        # different files or disagree about what's worth failing on. It
-        # fetches its own pinned vale binary — no Go toolchain here to
-        # `go install` one with.
+        # different files or disagree about what's worth failing on.
         env:
           VALE_REPORT: vale.txt
         run: ./scripts/lint-prose.sh

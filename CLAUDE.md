@@ -26,13 +26,10 @@ Full list and what each one does: [CONTRIBUTING.md](CONTRIBUTING.md).
   scaffolds, GitHub doesn't paywall it here since this account owns the
   repo outright. Still never push straight to `main`; protection is there
   as a backstop, not a replacement for the discipline.
-- **No Go toolchain anywhere in this repo, deliberately.** The other Go
-  scaffolds `go install` Vale, `ltex-cli-plus`, and gitleaks; this one has no
-  `go.mod` to justify a Go install, so Vale is a plain pinned release-archive
-  download (`scripts/lint-prose.sh`) and `ltex-cli-plus` runs from its pinned
-  image (`scripts/lint-mechanics.sh`). gitleaks runs from its digest-pinned
-  container image (`.github/gitleaks/Dockerfile`), in CI and in the
-  `lefthook.yml` hooks.
+- **No Go toolchain anywhere in this repo, deliberately.** Vale,
+  `ltex-cli-plus` and gitleaks each run from a digest-pinned container image,
+  in CI and in the hooks (`scripts/vale.sh`, `scripts/lint-mechanics.sh`,
+  `.github/gitleaks/Dockerfile`).
 - **`scripts/build-deb.sh` and `scripts/verify-deb.sh` are the two scripts
   the hook, `ci.yml`, and `release.yml`'s artefact job all call, always
   together and always in that order.** Never spell out
