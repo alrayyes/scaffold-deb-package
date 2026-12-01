@@ -9,7 +9,7 @@
 pre-commit:
   jobs:
     - name: gitleaks
-      run: gitleaks git --staged --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
 
     # Prettier decides the layout, markdownlint then judges what Prettier
     # produced. The other order has markdownlint fixing something Prettier is
@@ -55,7 +55,7 @@ pre-push:
   parallel: true
   jobs:
     - name: gitleaks
-      run: gitleaks git --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
 
     # These are `package.json` scripts rather than the commands spelled out,
     # because CI runs the same ones and a literal copied into two files drifts
@@ -76,6 +76,11 @@ pre-push:
     # Grammar and spelling, from the pinned ltex-cli-plus image. It starts a
     # JVM, so it takes only the Markdown in the push, or all of it when
     # .ltex.json, the script or the image pin changed. CI checks everything.
+    - name: hook-tool-test
+      run: >-
+        ./scripts/test-hook-tool.sh &&
+        ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
+
     - name: mechanics
       glob:
         - "*.md"
@@ -94,7 +99,7 @@ pre-push:
       run: ./scripts/build-deb.sh && ./scripts/verify-deb.sh
 
     - name: prose-paths-test
-      run: scripts/test-prose-paths.sh && shellcheck scripts/test-prose-paths.sh
+      run: scripts/test-prose-paths.sh && ./scripts/hook-tool.sh shellcheck scripts/test-prose-paths.sh
 
     - name: vale-pins-test
       run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh

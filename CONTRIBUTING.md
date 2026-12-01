@@ -14,8 +14,9 @@ This file is for whoever changes this template. The
   `debian:bookworm-slim` container `scripts/build-deb.sh` runs, and the
   separate, non-slim `debian:bookworm` container `scripts/verify-deb.sh`
   installs into afterwards.
-- **[gitleaks](https://github.com/gitleaks/gitleaks)** for the secret-scan
-  hooks. CI runs it from its own pinned container image.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 - Nothing else to install by hand. Vale, one of the two prose linters, fetches
   and caches its own pinned binary on first use — there's no Go toolchain in
   this repo to `go install` it with. The other, `ltex-cli-plus`, runs from its
