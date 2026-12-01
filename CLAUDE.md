@@ -35,7 +35,7 @@ Full list and what each one does: [CONTRIBUTING.md](CONTRIBUTING.md).
   `go.mod` to justify a Go install, so Vale is a plain pinned release-archive
   download (`scripts/lint-prose.sh`) and `ltex-cli-plus` runs from its pinned
   image (`scripts/lint-mechanics.sh`). gitleaks runs from its digest-pinned
-  container image (`.github/workflows/gitleaks.yml`), in CI and in the
+  container image (`.github/gitleaks/Dockerfile`), in CI and in the
   `lefthook.yml` hooks.
 - **`scripts/build-deb.sh` and `scripts/verify-deb.sh` are the two scripts
   the hook, `ci.yml`, and `release.yml`'s artefact job all call, always
