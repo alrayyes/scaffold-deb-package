@@ -97,3 +97,10 @@ updates:
       hook-tools-major:
         patterns: ["*"]
         update-types: [major]
+      # A digest-only bump of an unchanged tag has no semver level, so the two
+      # groups above never match it. A dependency joins the first group it
+      # matches, so this one comes last. group-by puts one image's directories
+      # in a single pull request instead of one per directory.
+      hook-tools-digest:
+        patterns: ["*"]
+        group-by: dependency-name
