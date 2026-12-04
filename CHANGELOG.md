@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.6...v0.2.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** keep tool image pins outside .github/ ([#73](https://github.com/alrayyes/scaffold-deb-package/issues/73)) ([af3a171](https://github.com/alrayyes/scaffold-deb-package/commit/af3a17101d67c4505992ca1ec3bab9fb75a94941))
+
 ## [0.2.6](https://github.com/alrayyes/scaffold-deb-package/compare/v0.2.5...v0.2.6) (2026-11-30)
 
 
