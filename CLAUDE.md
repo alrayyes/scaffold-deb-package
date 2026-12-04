@@ -29,7 +29,7 @@ Full list and what each one does: [CONTRIBUTING.md](CONTRIBUTING.md).
 - **No Go toolchain anywhere in this repo, deliberately.** Vale,
   `ltex-cli-plus` and gitleaks each run from a digest-pinned container image,
   in CI and in the hooks (`scripts/vale.sh`, `scripts/lint-mechanics.sh`,
-  `.github/gitleaks/Dockerfile`).
+  `docker/gitleaks/Dockerfile`).
 - **`scripts/build-deb.sh` and `scripts/verify-deb.sh` are the two scripts
   the hook, `ci.yml`, and `release.yml`'s artefact job all call, always
   together and always in that order.** Never spell out
