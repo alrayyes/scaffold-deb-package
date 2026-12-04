@@ -13,7 +13,7 @@
 # scripts/verify-deb.sh. Both are digest-pinned but not in a manifest any of
 # Dependabot's ecosystems watch, so re-resolve them from the tag when they need
 # bumping. The gitleaks image is tracked through the stub Dockerfile in
-# .github/gitleaks/, which gitleaks.yml builds.
+# docker/gitleaks/, which gitleaks.yml builds.
 version: 2
 
 updates:
@@ -55,7 +55,7 @@ updates:
   # Dependabot doesn't read a workflow's `container:`, so the pin lives here.
   # ci: because it changes the pipeline, not what ships.
   - package-ecosystem: docker
-    directory: /.github/gitleaks
+    directory: /docker/gitleaks
     schedule:
       interval: weekly
       day: monday
@@ -79,9 +79,9 @@ updates:
   # Dependabot reads Dockerfiles and not a script.
   - package-ecosystem: docker
     directories:
-      - /.github/ltex
-      - /.github/shellcheck
-      - /.github/vale
+      - /docker/ltex
+      - /docker/shellcheck
+      - /docker/vale
     schedule:
       interval: weekly
       day: monday

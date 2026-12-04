@@ -18,13 +18,13 @@ on:
       - .vale.ini
       - scripts/lint-prose.sh
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - scripts/lint-mechanics.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
-      - .github/ltex/**
-      - .github/shellcheck/**
+      - docker/ltex/**
+      - docker/shellcheck/**
       - scripts/hook-tool.sh
       - scripts/test-hook-tool.sh
   pull_request:
@@ -33,13 +33,13 @@ on:
       - .vale.ini
       - scripts/lint-prose.sh
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - scripts/lint-mechanics.sh
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
-      - .github/ltex/**
-      - .github/shellcheck/**
+      - docker/ltex/**
+      - docker/shellcheck/**
       - scripts/hook-tool.sh
       - scripts/test-hook-tool.sh
   workflow_dispatch:
