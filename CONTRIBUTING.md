@@ -5,7 +5,7 @@ This file is for whoever changes this template. The
 
 ## Getting set up
 
-- **[bun](https://bun.sh)** for the tooling — commitlint, Prettier,
+- **[bun](https://bun.sh)** for the tooling — commitlint, Biome,
   markdownlint, and the [lefthook](https://lefthook.dev) that runs the git
   hooks. There's a `package.json`, but nothing here is JavaScript; it exists
   only so those tools resolve and stay pinned.
@@ -19,7 +19,7 @@ This file is for whoever changes this template. The
   one CI runs, under docker. A hit is a leaked credential: rotate it first.
 - Nothing else to install by hand. `scripts/vale.sh` runs Vale, one of the two
   prose linters, under docker from a [container
-  image](https://github.com/alrayyes/vale) that carries both style packages;
+image](https://github.com/alrayyes/vale) that carries both style packages;
   `docker/vale/Dockerfile` pins it, and Dependabot bumps it there. The other,
   `ltex-cli-plus`, runs from its pinned image with docker. The pre-push hook
   runs it only on the Markdown in your push, and on all of it when
@@ -43,7 +43,7 @@ Every one of these is what a hook or CI runs — see `lefthook.yml` and
 `.github/workflows/*.yml` for exactly which.
 
 ```sh
-bun run format:check       # prettier --check, add --write to fix
+bun run format:check       # biome format, add --write to fix
 bun run lint:md
 bun run lint:prose         # vale
 bun run lint:mechanics     # ltex-cli-plus, every document
