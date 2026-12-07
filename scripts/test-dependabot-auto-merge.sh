@@ -15,13 +15,13 @@ has() {
 	grep -qxF -- "$1" "$workflow" || fail "$2"
 }
 
-has 'on: pull_request' "doesn't run on a plain pull_request"
+has 'on: pull_request_target' "doesn't read the Actions secret via pull_request_target"
 has 'permissions: {}' "gives GITHUB_TOKEN permissions"
 has "    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository" \
 	"isn't gated on a Dependabot pull request from this repository"
 # The ${{ }} is GitHub's, meant literally.
 # shellcheck disable=SC2016
 has '          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}' "doesn't merge with RELEASE_TOKEN"
-if grep -v '^ *#' "$workflow" | grep -qE 'pull_request_target|actions/checkout|github\.actor'; then
-	fail "uses pull_request_target, a checkout or the actor as a gate"
+if grep -v '^ *#' "$workflow" | grep -qE 'actions/checkout|github\.actor'; then
+	fail "checks out code, or gates on the actor"
 fi
