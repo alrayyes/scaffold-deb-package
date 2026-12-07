@@ -98,5 +98,8 @@ pre-push:
     - name: build-deb
       run: ./scripts/build-deb.sh && ./scripts/verify-deb.sh
 
+    - name: dependabot-auto-merge-test
+      run: scripts/test-dependabot-auto-merge.sh && ./scripts/hook-tool.sh shellcheck scripts/test-dependabot-auto-merge.sh
+
     - name: prose-paths-test
       run: scripts/test-prose-paths.sh && ./scripts/hook-tool.sh shellcheck scripts/test-prose-paths.sh

@@ -58,6 +58,8 @@ jobs:
         run: bun run lint:md
       - name: check the mechanics hook
         run: scripts/test-lint-mechanics.sh
+      - name: Check how Dependabot merges are armed
+        run: ./scripts/test-dependabot-auto-merge.sh && shellcheck scripts/test-dependabot-auto-merge.sh
       - name: check the prose workflow's paths
         run: scripts/test-prose-paths.sh && shellcheck scripts/test-prose-paths.sh
 
